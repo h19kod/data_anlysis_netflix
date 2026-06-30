@@ -1,285 +1,128 @@
-# Netflix Data Analysis Project
+# Netflix Data Analysis
 
-![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
-![Pandas](https://img.shields.io/badge/Pandas-1.3+-green.svg)
-![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange.svg)
-![License](https://img.shields.io/badge/License-MIT-yellow.svg)
-
-A comprehensive data analysis project exploring Netflix's content catalog. This project follows a complete data science workflow from data collection to advanced analytics and visualization.
-
-## Project Overview
-
-This project analyzes the Netflix titles dataset containing information about movies and TV shows available on Netflix. The analysis includes:
-
-- **8,800+** Netflix titles analyzed
-- **5** comprehensive analysis phases
-- **10** advanced bonus analyses
-- **30+** visualizations
-- **5** strategic business recommendations
+A comprehensive exploratory data analysis (EDA) of Netflix's catalog of movies and TV shows. This project uncovers patterns in content types, ratings, genres, directors, actors, and upload trends using Python data science libraries.
 
 ## Dataset
 
-The dataset includes the following fields:
-- `show_id` - Unique identifier
-- `type` - Movie or TV Show
-- `title` - Content title
-- `director` - Director(s)
-- `cast` - Actor(s)
-- `country` - Production country
-- `date_added` - Date added to Netflix
-- `release_year` - Original release year
-- `rating` - Content rating (TV-MA, TV-14, etc.)
-- `duration` - Duration in minutes (movies) or seasons (TV)
-- `listed_in` - Genres
-- `description` - Content description
+- **Source**: [Netflix Movies and TV Shows](https://www.kaggle.com/datasets/imtkaggleteam/netflix) (Kaggle)
+- **Records**: 7,787 titles
+- **Features**: 12 columns (show_id, type, title, director, cast, country, date_added, release_year, rating, duration, genres, description)
+
+## Project Workflow
+
+### 1. Environment Setup
+- Imported core libraries: `pandas`, `numpy`, `matplotlib`, `seaborn`
+- Configured plotting style with `whitegrid` theme
+
+### 2. Data Loading & Inspection
+- Loaded dataset from Kaggle path
+- Inspected shape (7,787 rows × 12 columns)
+- Reviewed column data types and non-null counts
+- Identified missing values in `director` (2,389), `cast` (718), `country` (507), `date_added` (10), `rating` (7)
+
+### 3. Data Cleaning
+- Filled missing `director` and `cast` with descriptive placeholders
+- Imputed missing `country` with the mode (most frequent country)
+- Converted `date_added` to datetime format
+- Dropped remaining rows with nulls in critical columns
+- Extracted `year_added` and `month_added` features from `date_added`
+
+### 4. Exploratory Data Analysis (EDA)
+
+#### Content Distribution
+- **Movies**: 69.2% of catalog
+- **TV Shows**: 30.8% of catalog
+- Most common rating: **TV-MA** (2,863 titles)
+
+#### Visualizations Produced
+| Chart | Description |
+|-------|-------------|
+| Content Type Distribution | Bar chart of Movies vs TV Shows |
+| Ratings Distribution | Horizontal bar chart of all maturity ratings |
+| Content Added by Year | Grouped bar chart split by type |
+| Top 15 Genres | Bar chart of most popular genres |
+| Content Age When Added | Histogram of years between release and Netflix upload |
+| Release Year by Type | Box plot of release year distributions |
+| Top 10 Directors | Bar chart of most frequent directors |
+| Top 10 Actors | Bar chart of most frequent cast members |
+| Director-Actor Collaborations | Top 5 recurring duos |
+| Upload Heatmap | Month vs Year heatmap of content additions |
+| Word Cloud | Word cloud from all content descriptions |
+
+### 5. Feature Engineering
+- Created `age_when_added` = `year_added` - `release_year`
+- Filtered out data entry errors (negative ages)
+
+### 6. Key Insights
+
+| Insight | Value |
+|---------|-------|
+| Total titles analyzed | 7,758 |
+| Movie percentage | 69.2% |
+| TV Show percentage | 30.8% |
+| Most prevalent rating | TV-MA |
+| Top producing country | United States |
+| Content year range | 1925–2021 |
+| Top director | S.S. Rajamouli (7 collaborations with multiple actors) |
+| Peak upload month | November 2019 (271 titles) |
+
+### 7. Data Export
+- Cleaned dataset exported as `cleaned_netflix_data.csv`
+
+## Technologies Used
+
+- **Python 3** (Kaggle environment)
+- **pandas** — Data manipulation and cleaning
+- **numpy** — Numerical operations
+- **matplotlib** — Plotting and visualization
+- **seaborn** — Statistical data visualization
+- **wordcloud** — Word cloud generation
+
+## How to Run
+
+### Option 1: Kaggle
+1. Upload the notebook to [Kaggle](https://www.kaggle.com/code)
+2. Attach the [Netflix dataset](https://www.kaggle.com/datasets/imtkaggleteam/netflix)
+3. Run all cells sequentially
+
+### Option 2: Local
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/h19kod/data_anlysis_netflix.git
+   ```
+2. Install dependencies:
+   ```bash
+   pip install pandas numpy matplotlib seaborn wordcloud
+   ```
+3. Download the dataset from Kaggle and update the file path in the notebook
+4. Open and run the notebook:
+   ```bash
+   jupyter notebook notebooks/netflix_anlysis.ipynb
+   ```
 
 ## Project Structure
 
 ```
-netflix-data-analysis/
-├── netflix_analysis.ipynb    # Main Jupyter Notebook (30+ cells)
-├── netflix_titles.csv        # Raw dataset
-├── requirements.txt          # Python dependencies
-├── README.md                 # Project documentation
-└── outputs/                  # Generated outputs (CSV, Excel)
-    ├── netflix_cleaned_data.csv
-    ├── summary_statistics.csv
-    ├── top_countries.csv
-    ├── yearly_additions.csv
-    └── monthly_seasonality.csv
+data_anlysis_netflix/
+├── notebooks/
+│   └── netflix_anlysis.ipynb   # Main analysis notebook
+└── README.md
 ```
 
-## Analysis Phases
+## Key Findings Summary
 
-### Phase 1: Data Collection
-- Data source identification
-- Data loading and integrity verification
-- Initial data validation
-
-### Phase 2: Data Cleaning
-- Missing value handling (director, cast, country fields)
-- Duplicate detection and removal
-- Data type standardization (dates, categories)
-- Outlier detection and validation
-- Structural error correction
-
-### Phase 3: Exploratory Data Analysis (EDA)
-- Data profiling and structure analysis
-- Distribution analysis (content types, ratings, years)
-- Relationship identification (correlation analysis)
-- Trend detection (content growth over time)
-- Data segmentation (by country, genre, type)
-- Hypothesis formulation
-
-### Phase 4: Advanced Analysis
-- Feature engineering (content age, time to Netflix, genre count)
-- Statistical testing (T-tests, Chi-square, correlation)
-- K-Means clustering for content segmentation
-- Feature importance analysis
-- Model validation
-
-### Phase 5: Reporting & Visualization
-- Executive dashboard creation
-- Key metrics summary
-- Strategic recommendations
-- Actionable insights
-
-## Bonus Analyses
-
-### 1. Director Analysis
-- Top 10 most prolific directors
-- Directors by content type (Movies vs TV Shows)
-- Director productivity metrics
-
-### 2. Actor Analysis
-- Top 15 most frequent actors on Netflix
-- Cast size distribution
-- Average cast size by content type
-
-### 3. NLP - Keyword Analysis
-- Word frequency analysis from descriptions
-- Thematic categorization (positive, dark, action themes)
-- Content theme insights
-
-### 4. Interactive Visualizations (Plotly)
-- Interactive content growth timeline
-- Country distribution charts
-- Scatter plots with hover details
-- Sunburst charts for rating distribution
-
-### 5. Heatmap Analysis
-- Countries vs Content Type matrix
-- Content preference by country
-- Geographic content insights
-
-### 6. Seasonality Analysis
-- Monthly content addition patterns
-- Peak/low months identification
-- Content type seasonality
-
-### 7. Prediction Model
-- Linear regression for content growth forecasting
-- Model performance metrics (R², MAE)
-- Future predictions (2022-2025)
-- Growth rate calculation
-
-### 8. Data Export
-- CSV exports for all analysis results
-- Excel report generation (multi-sheet)
-- Organized output directory
-
-## Key Findings
-
-### Content Distribution
-- **TV Shows** represent approximately 70% of new additions (2018+)
-- **Movies** dominate older catalog content
-- Content has shifted toward TV Shows in recent years
-
-### Geographic Insights
-- **United States** dominates with ~60% of content
-- **India**, **United Kingdom**, and **Canada** are top non-US contributors
-- Significant variation in TV Show preference by country
-
-### Temporal Patterns
-- Content additions peak in **October** and **December**
-- Netflix prefers recent content (post-2015 releases)
-- Average time between release and Netflix addition: ~3 years
-
-### Content Characteristics
-- Most common rating: **TV-MA** (Mature Audiences)
-- Average movie length: ~100 minutes
-- Average TV Show: ~2 seasons
-- Most common genres: International Movies, Dramas, Comedies
-
-### Predictions
-- Linear growth trend predicts continued content expansion
-- Model accuracy (R²): ~0.85
-- Forecast: ~1,500+ titles added annually by 2025
-
-## Business Recommendations
-
-1. **Content Strategy**: Focus on TV Shows - they show stronger growth trends
-2. **Geographic Expansion**: Increase European and Asian content
-3. **Acquisition Timing**: Target 1-3 year old content for optimal value
-4. **Genre Investment**: Diversify International Dramas and Comedies
-5. **Rating Optimization**: Balance mature content with family-friendly options
-
-## Installation & Usage
-
-### Prerequisites
-- Python 3.8 or higher
-- pip package manager
-
-### Setup
-
-1. Clone or download the project:
-```bash
-cd netflix-data-analysis
+```
+==================================================
+          NETFLIX DATASET SUMMARY REPORT
+==================================================
+• Total Analyzed Titles:      7,758
+• Catalog Composition:        69.2% Movies / 30.8% TV Shows
+• Most Prevalent Rating:      TV-MA
+• Top Producing Country:      United States
+• Content Spans Across Years: 1925 to 2021
+==================================================
 ```
 
-2. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
+## License
 
-3. Launch Jupyter Notebook:
-```bash
-jupyter notebook netflix_analysis.ipynb
-```
-
-4. Run all cells sequentially (Cell → Run All)
-
-### Optional: Excel Export
-To enable Excel export functionality, install openpyxl:
-```bash
-pip install openpyxl
-```
-
-### Optional: Interactive Charts
-For Plotly interactive visualizations:
-```bash
-pip install plotly
-```
-
-## Technologies Used
-
-- **Python** - Core programming language
-- **Pandas** - Data manipulation and analysis
-- **NumPy** - Numerical computing
-- **Matplotlib** - Static visualizations
-- **Seaborn** - Statistical data visualization
-- **Plotly** - Interactive visualizations
-- **Scikit-learn** - Machine learning (clustering, regression)
-- **SciPy** - Statistical testing
-- **Jupyter** - Interactive development environment
-
-## Key Visualizations
-
-### Executive Dashboard
-- Content mix pie chart (Netflix brand colors)
-- Top countries horizontal bar chart
-- Rating distribution
-- Content growth timeline (area chart)
-- Top genres
-- Release year trend line
-
-### Statistical Charts
-- Distribution histograms
-- Correlation scatter plots
-- Heatmaps for country-content analysis
-- Box plots for outlier detection
-- Clustering visualizations
-
-### Interactive Charts (Plotly)
-- Time series with zoom capability
-- Hover-enabled scatter plots
-- Sunburst hierarchical charts
-- Color-coded bar charts
-
-## Model Performance
-
-### Prediction Model
-- **Algorithm**: Linear Regression
-- **R² Score**: 0.85 (85% variance explained)
-- **MAE**: ~150 titles (average prediction error)
-- **Forecast Period**: 2022-2025
-
-### Clustering Analysis
-- **Algorithm**: K-Means (k=4)
-- **Features**: Release year, content age, genre count, rating
-- **Insight**: Identified 4 distinct content clusters based on age and characteristics
-
-## Output Files
-
-After running the notebook, the following files are generated in the `outputs/` directory:
-
-1. **netflix_cleaned_data.csv** - Cleaned dataset
-2. **summary_statistics.csv** - Key metrics summary
-3. **top_countries.csv** - Top 20 countries by content volume
-4. **yearly_additions.csv** - Annual content addition trends
-5. **monthly_seasonality.csv** - Monthly addition patterns
-6. **netflix_analysis_report.xlsx** - Comprehensive Excel report (if openpyxl installed)
-
-## Future Enhancements
-
-Potential areas for expansion:
-- Sentiment analysis of descriptions
-- Recommendation engine based on content similarity
-- Web scraping for additional Netflix data
-- Time series forecasting with ARIMA/Prophet
-- Dashboard deployment (Streamlit/Dash)
-- Automated report scheduling
-
-## Author
-
-**Data Analysis Project** - Complete data science workflow demonstration
-
-## Acknowledgments
-
-- Dataset: Netflix catalog (publicly available)
-- Inspired by real-world content strategy analytics
-- Built with best practices from the data science community
-
----
-
-**Note**: This is an educational project for demonstrating data analysis techniques. Netflix brand colors are used for visual consistency.
+This project is for educational purposes. The dataset is publicly available on Kaggle.
